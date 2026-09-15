@@ -37,6 +37,35 @@ eza_after_cd() {
 }
 add-zsh-hook chpwd eza_after_cd
 
+# Encrypt file
+# ============
+encrypt() {
+  if [ -z $1 ]; then
+    echo "You need to name a file or folder silly billy...kbye!"
+    exit
+  else
+    gpg -a --symmetric --cipher-algo AES256 $1 
+  fi
+}
+
+
+## new custom theme
+# ===================
+function chtheme() {
+  if [[ -z "$1" ]]; then
+    echo "Error: The first argument is not set or is empty!"
+    ls -1
+    exit 1
+  fi
+
+ cd $HOME/dotfiles/termux && \
+ rm colors.properties && \
+ ln -s colors/custom/$1 colors.properties && \
+ termux-reload-settings && \
+ clear && \
+ neofetch && \
+ lll
+}
 
 
 # New markdown file template
@@ -69,9 +98,12 @@ tpl-project() {
 
 # take: mkdir -pv & cd
 # =====================
-take() {
 
+# Create a directory and cd into it immediately
+take() {
+  mkdir -p -- "$1" && cd -- "$1"
 }
+
 
 # new: touch & mkdir had a baby
 # =============================
