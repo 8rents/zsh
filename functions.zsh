@@ -5,6 +5,7 @@
 
 # auto eza after cd
 # =================
+# Immediately after changing directory with cd or other, eza will run listing the contents of the folder and displaying its name. if eza isnt installed ls will be subsituted. if the folder has more than 50 items it will display in compact grid view
 autoload -U add-zsh-hook
 eza_after_cd() {
     # Check if eza is installed first
@@ -37,21 +38,24 @@ eza_after_cd() {
 }
 add-zsh-hook chpwd eza_after_cd
 
+
 # Encrypt file
 # ============
+# Simple function to symetrically encrypt a file or folder using pgp. Errors if no argument is provided.
 encrypt() {
   if [ -z $1 ]; then
     echo "You need to name a file or folder silly billy...kbye!"
     exit
   else
-    gpg -a --symmetric --cipher-algo AES256 $1 
+    gpg -a --symmetric --cipher-algo AES256 $1
   fi
 }
 
 
-## new custom theme
-# ===================
-function chtheme() {
+# Change Termux Color Scheme
+# ==========================
+# Function to select a color scheme from .termux/colors folder, apply it, reload termux, clear the console, run neofetch and long list folder with eza for a good preview
+termux-change-colors() {
   if [[ -z "$1" ]]; then
     echo "Error: The first argument is not set or is empty!"
     ls -1
@@ -84,7 +88,7 @@ tpl-md(){
 # ==================================
 # can not override path or name
 tpl-todo() {
-  cp -v ~/templates/md/TODO.md . && $EDITOR TODO.md
+  cp -v $HOME/templates/md/TODO.md . && $EDITOR TODO.md
 }
 
 # Copy Project template
@@ -105,17 +109,19 @@ take() {
 }
 
 
-# new: touch & mkdir had a baby
-# =============================
-# make dir if: ends with / or has no dot
-# make file if: doesnt end with / or has dot
+# new
+# ===
+# touch & mkdir had a baby
+# make dir if: ends with / or has no file extension
+# make file if: doesnt end with / or has extension
 new() {
 
 }
 
 
-# del: taking out the trash
-# =========================
+# del
+# ===
+# Move items to ~/trash
 del() {
 
 }
@@ -123,6 +129,12 @@ del() {
 # trash: dumpster love
 # ====================
 # tools for working with the garbage can of the 21st century
+# trash contains yaml file with original paths of all files
+# -d, --delete <files>
+# -e, --empty - empty trash - deletes all contents of ~/trash/*
+# -l, --list - list contents
+# -r, --restore <file(s)> - restore selected files
+# -t, --tree - list all contents in tree format
 trash() {
 
 }

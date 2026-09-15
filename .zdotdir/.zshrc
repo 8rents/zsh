@@ -1,41 +1,46 @@
-# 3 zshrc (rc.zsh)
+# 4. zshrc (rc.zsh)
 # ================
-# ZSH User Run Commands for Android. The rc file is sourced for interactive instances of zsh and the most common file to add configuration options to. It differs from `zprofile` only in that it is called before `zlogin`. Otherwise zprofile (profile.zsh) and zshrc (rc.zsh) address the same instance types. `zshrc` values trump `zprofile` values becauae it is called after zprofile. zshrc however is called before zlogin (login.zsh)
-
 # Sourced 4th after zshenv, zprofile and zlogin
+# ZSH User Run Commands for Android. The rc file is sourced for interactive instances of zsh and the most common file to add configuration options to. It differs from `zprofile` only in that it is called before `zlogin`. Otherwise zprofile (profile.zsh) and zshrc (rc.zsh) address the same instance types. `zshrc` values trump `zprofile` values becauae it is called after zprofile. zshrc however is called before zlogin (login.zsh)
 
 # - [x] Interactive (User enter commands in the terminal)
 # - [ ] Login (The default shell for the terminal)
 
-# Updated: May 22nd 2026 @ 12:43pm PST
-
-# Sections (Line Number)
-# ----------------------
-# Paths (22)
-# History (32)
-# Completions (48)
-# Changing Directories (80)
-# zsh line editor (96)
-# Input (109)
-# Aliases & Plugins (129)
-# Startup Commands (140)
-# Further Reading (168)
+# Updated: Tuesday, September 15th 2026 @ 2:29am
 
 
+# Sections
+# ======================
 # Paths
-# -----
+# History
+# Completions
+# Changing Directories
+# zsh line editor
+# Input
+# Aliases & Plugins
+# Startup Commands
+# Further Reading
+
+
+# Path Variables
+# --------------
 # Exported paths. Most of these are defined in zshenv. The ones found here only apply to interactive sessions (an actaual terminal window as opposed to a script)
 
-# Path environmental variable
-# ----—----------------------
-# files or shell scripts that are in directories included in $PATH can be called from any directory as if user is currently in that directory. Scripts do not need to be preceeded with ./ when being called.
-# export PATH="$PATH:$HOME/bin"
 
+# Session (Local) Variables
+# ~~~~~~~~~~~~~~~~~~~~~~~~
 
-# History
-# -------
-# Tracks history of user commands in interactive terminal sessions
-# Docs: zsh.sourceforge.io/Doc/Release/Options.html#History
+# oh my posh themes dir
+themes="$DOTFILES/ohmyposh/themes"
+
+# ui assets library
+ui="$ANDROID/Settings/Brent/UI"
+
+# aliases durectory
+ALIASES="$Z/aliases"
+
+# plugins
+LIB="$Z/plugins"
 
 # History file location
 HISTFILE=$Z/history.log
@@ -44,7 +49,14 @@ HISTFILE=$Z/history.log
 HISTSIZE=10000 # kilobytes
 SAVEHIST=100000 # Lines
 
-# If the internal history needs to be trimmed to add the current command line, setting this option will cause the oldest history event that has a duplicate to be lost before losing a unique event from the list."
+
+# History
+# -------
+# Tracks history of user commands in interactive terminal sessions
+# Docs: zsh.sourceforge.io/Doc/Release/Options.html#History
+
+
+# If the internal history needs to be trimmed to add the current command line, setting this option will cause the oldest history event that has a duplicate to be lost before losing a unique event from the list.
 setopt hist_expire_dups_first
 
 # When searching for history entries in the line editor, do not display duplicates of a line previously found, even if the duplicates are not contiguous
@@ -85,16 +97,10 @@ setopt extended_glob
 
 # Matcher Lists
 # -------------
+# Regexes to assist in globbing and tab completions
 
-# Case & hyphen/underscore insensitive completions
+# Upper/lower case & hyphen/underscore insensitive completions
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z-_}={A-Za-z_-}'
-
-
-# Case insensitive completion (Uppercase and lowercase match each other)
-# zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-
-# Hyphens and Underscores insensitive comoletion. Each completes the other.
-# zstyle ':completion:*' matcher-list 'm:{-_}={_-}'
 
 
 # Changing Directories
@@ -108,7 +114,7 @@ setopt auto_pushd
 unsetopt auto_cd
 
 # Exchanges the meanings of ‘+’ and ‘-’ when used with a number to specify a directory in the stack
-# `cd -3` goes back three directories in the cd stack. I do this because `cd -<n>` matches `git checkout @{-<n>}` better than `cd +<n>` does.
+# `cd -3` goes back three directories in the cd stack. I do this because `cd -<n>` matches `git checkout @{-<n>}` better than `cd +<n>` does
 setopt pushd_minus
 
 # Resolve symbolic links to their true values when changing directory. This also has the effect of CHASE_DOTS, i.e. a ‘..’ path segment will be treated as referring to the physical parent, even if the preceding path segment is a symbolic link
@@ -119,15 +125,6 @@ setopt chase_links
 # =====================
 # https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html
 # run-help is like man for builtin. run-help is normally aliased to man. so remove the alias (if there was no alias, suppress the error output)
-
-# Remove the basic man alias if it exists
-unalias run-help 2>/dev/null
-
-# Load the advanced run-help function
-autoload -Uz run-help colors
-
-# Optional: Map the standard 'help' command to 'run-help'
-alias help="run-help"
 
 
 # Input
@@ -145,45 +142,42 @@ unsetopt flow_control
 # Prompt
 # ======
 # https://zsh.sourceforge.io/Doc/Release/Options.html#Prompting
-
 # set, parameter expansion, command substitution and arithmetic expansion are performed in prompts. Substitutions within prompts do not affect the command status.
 # unsetopt prompt_subst
 
 
-# Aliases & Libraries
-# ===================
-# These extend the capabilities of zsh in area specific ways. Alias and libraries that I didnt personally write or maintain outside of this zsh config should be imported as git sub modules and then added to the corrisponding index fi
-
-# The 2 loops use the `find`tead of globbing with loading engine for Termux environments. Termux has an unfortunate bug w/ globbing during shell start upt
+# Extensions
+# ==========
+# Aliases, plugins & functions that extend zsh's capabilities
 
 # Autoload aliases
-# ---------------
-ALIASES="$Z/aliases"
+# The 2 loops use the `find`tead of globbing with loading engine for Termux environments. Termux has an unfortunate bug w/ globbing during shell start upt
 if [ -d "$ALIASES" ]; then
     for file in $(find "$ALIASES" -maxdepth 1 -type f -name "*.zsh"); do
         source "$file"
     done
 fi
 
+# Load the advanced run-help function
+autoload -Uz run-help
+
 # Autoload plugins
 # ----------------
 # Plugins are added via the `plugins` array as github user/repo
+# Plugins directory is:$Z/lib
 plugins=(
-zsh-users/zsh-autocomplete
+"zsh-users/zsh-autocomplete"
 )
 
-
-# Load functions file
+# Functions file
 # -------------------
-# functions that are too small to be plugins, but too complex to be aliases
+# functions that are too small to be plugins, but too complex to be aliases or plugins in development
 source "$Z/functions.zsh"
-
 
 
 # Start up commands
 # =================
-# Comds that will run when a new terminal is openedtermux-reload-settings
-
+# Comds that will run when a new terminal is opened
 
 # tmux
 # ----
@@ -195,23 +189,15 @@ fi
 # oh my posh
 # --—-------
 # prompt engine
-
-# theme folder
-themes="$DOTFILES/ohmyposh/themes"
-eval "$(oh-my-posh init zsh --config $themes/lib/tokyo.omp.json)"
-# eval "$(oh-my-posh init zsh)"
-# eval "$(oh-my-posh init zsh --config $themes/8rents.yml)"
-
+eval "$(oh-my-posh init zsh --config $themes/custom/8rents.tokyo.omp.json)"
 
 # Neofetch
 # --------
-# Show system info
+# Show system info when new terminal window opens
 neofetch
 
 
 # Links
 # =====
-# - https://github.con/8rents/zsh
-#   Git repository for these files
-# - https://zsh.sourceforge.io/Guide/zshguide02.html
-#   Further documentation and the source of the comments
+# - [Git Repo](https://github.con/8rents/zsh/tree/android)
+# - [Source of Comments](https://zsh.sourceforge.io/Guide/zshguide02.html)
