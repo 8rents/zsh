@@ -9,4 +9,4 @@ alias home="glow $HOME"
 alias td="nano $HOME/TODO.md"
 
 # Open Android Notes in glow
-alias notes="glow $ANDROID/Notes"
+alias notes="glow $ANDROID/Files/Notes"

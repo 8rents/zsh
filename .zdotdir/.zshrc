@@ -31,10 +31,10 @@
 # ~~~~~~~~~~~~~~~~~~~~~~~~
 
 # oh my posh themes dir
-themes="$DOTFILES/ohmyposh/themes"
+THEMES="$DOTFILES/ohmyposh/themes"
 
 # ui assets library
-ui="$ANDROID/Settings/Brent/UI"
+UI="$ANDROID/Settings/Brent/UI"
 
 # aliases durectory
 ALIASES="$Z/aliases"
@@ -73,6 +73,7 @@ setopt share_history
 # ====================
 # Command completions (using tab) and logic
 # zsh.sourceforge.io/Doc/Release/Options.html#Completion
+
 
 # Load the new zsh completion system
 autoload -U color compinit; compinit
@@ -177,7 +178,7 @@ source "$Z/functions.zsh"
 
 # Start up commands
 # =================
-# Comds that will run when a new terminal is opened
+# Commads that will run when a new terminal is opened
 
 # tmux
 # ----
@@ -189,7 +190,9 @@ fi
 # oh my posh
 # --—-------
 # prompt engine
-eval "$(oh-my-posh init zsh --config $themes/custom/8rents.tokyo.omp.json)"
+
+eval "$(oh-my-posh init zsh --config $THEMES/custom/8rents.omp.json)"
+# eval "$(oh-my-posh init zsh)"
 
 # Neofetch
 # --------

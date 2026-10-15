@@ -14,6 +14,20 @@ alias n="nano"
 # vim
 alias v="nvim"
 
-# oh my posh
-alias ohmyposh="oh-my-posh"
-alias omp="ohmyposh"
+# tail
+log(){
+  tail -f $1 | bat --paging=never -l log
+}
+logs(){
+  echo "log files in: ~/logs/"
+  echo "_____________________"
+select log in ~/logs/*; do
+    if [ -n "$log" ]; then
+        tail -f $log | bat --paging=never -l log
+        break
+    else
+        echo "Invalid selection. Try again."
+    fi
+done
+
+}

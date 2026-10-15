@@ -61,9 +61,9 @@ alias llt="ll \
 # these inherit from the trees @ max depths (line 37-56)
 
 # simple
-alias llt2="lt -L 2"
-alias llt3="lt -L 3"
-alias llt4="lt -L 4"
+alias lt2="lt -1L 2"
+alias lt3="lt -1L 3"
+alias lt4="lt -1L 4"
 
 # medium
 alias llt2="llt -L 2"

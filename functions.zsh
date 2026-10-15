@@ -10,7 +10,7 @@ autoload -U add-zsh-hook
 eza_after_cd() {
     # Check if eza is installed first
     if ! command -v eza &> /dev/null; then
-        clear
+        # clear
         print -P "\n%F{blue}📂 %~%f"
         ls -la
         return 0
@@ -22,7 +22,7 @@ eza_after_cd() {
     item_count=$(ls -1A 2>/dev/null | grep -vE '^(\.git|node_modules)$' | wc -l)
 
     # Clear the terminal screen
-    clear
+    # clear
 
     # Print the current directory path (Zsh %~ format shows ~ for home)
     print -P "\n%F{cyan}📁 Current Directory: %B%~%b%f"
