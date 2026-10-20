@@ -30,11 +30,15 @@
 # Session (Local) Variables
 # ~~~~~~~~~~~~~~~~~~~~~~~~
 
+# rsync log
+RS_LOG=$HOME/logs/rsync.log
+
 # oh my posh themes dir
 THEMES="$DOTFILES/ohmyposh/themes"
 
 # ui assets library
 UI="$ANDROID/Settings/Brent/UI"
+UI="$ANDROID/Files/Design/UI"
 
 # aliases durectory
 ALIASES="$Z/aliases"
@@ -43,7 +47,7 @@ ALIASES="$Z/aliases"
 LIB="$Z/plugins"
 
 # History file location
-HISTFILE=$Z/history.log
+HISTFILE=$Z/logs/history.log
 
 # History file size and line limits (whichever is first)
 HISTSIZE=10000 # kilobytes

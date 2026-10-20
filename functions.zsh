@@ -3,49 +3,21 @@
 # This here is the place to add new functions to zsh that are not ready to be, or do not require being added as an entire plugin or are too big to be an alias. This that special place in between.
 
 
-# auto eza after cd
-# =================
-# Immediately after changing directory with cd or other, eza will run listing the contents of the folder and displaying its name. if eza isnt installed ls will be subsituted. if the folder has more than 50 items it will display in compact grid view
-autoload -U add-zsh-hook
-eza_after_cd() {
-    # Check if eza is installed first
-    if ! command -v eza &> /dev/null; then
-        # clear
-        print -P "\n%F{blue}📂 %~%f"
-        ls -la
-        return 0
-    fi
-
-    # Count items excluding .git and node_modules
-    local max_items=50
-    local item_count
-    item_count=$(ls -1A 2>/dev/null | grep -vE '^(\.git|node_modules)$' | wc -l)
-
-    # Clear the terminal screen
-    # clear
-
-    # Print the current directory path (Zsh %~ format shows ~ for home)
-    print -P "\n%F{cyan}📁 Current Directory: %B%~%b%f"
-
-    if [ "$item_count" -gt "$max_items" ]; then
-        # Compact grid view for large directories
-        # echo "⚠️  Large directory ($item_count items) -> Compact Grid View"
-        eza --grid --icons --group-directories-first --no-quotes --ignore-glob=".git|node_modules"
-    else
-        # Detailed list view with Git info for standard directories
-        eza -1 --git --icons --group-directories-first --no-quotes --ignore-glob=".git|node_modules"
-    fi
-}
-add-zsh-hook chpwd eza_after_cd
-
 
 # Encrypt file
 # ============
 # Simple function to symetrically encrypt a file or folder using pgp. Errors if no argument is provided.
 encrypt() {
   if [ -z $1 ]; then
-    echo "You need to name a file or folder silly billy...kbye!"
-    exit
+    echo "\n\
+You need to name a file or folder u silly billy... \n\
+\n\
+  encrypt myfile.txt \n\
+like this ^ \n\
+                ...k\n\
+                       thx\n\
+                            &\n\
+                                bye!"
   else
     gpg -a --symmetric --cipher-algo AES256 $1
   fi
@@ -91,6 +63,19 @@ tpl-todo() {
   cp -v $HOME/templates/md/TODO.md . && $EDITOR TODO.md
 }
 
+# Changelog entry
+# ================
+# Open changelog entry template in read only
+# open projects changelog in 2nd buffer
+# or!
+# Have changelog header / footer file
+# prepend entry template onto changelog body
+# prepend header
+# append footer
+tpl-changelog_entry() {
+  # cp -v $HOME/templates/md/TODO.md . && $EDITOR TODO.md
+}
+
 # Copy Project template
 # =====================
 # default name: project
@@ -99,6 +84,11 @@ tpl-project() {
   cp -rv ~/templates/md/project ${1:-.}
 }
 
+pop-readmes(){
+  for d in **/*(/); do
+    cp -n $HOME/templates/md/README.md "$d";
+  done
+}
 
 # take: mkdir -pv & cd
 # =====================
@@ -137,4 +127,18 @@ del() {
 # -t, --tree - list all contents in tree format
 trash() {
 
+}
+
+
+
+# Git
+# ====
+
+# Custom gh clone commands to avoid typing the full url every clone
+function ghcl() {
+  git clone https://github.com/
+}
+# 8rents personal repos
+function ghcl8() {
+  git clone https://github.com/8rents/
 }

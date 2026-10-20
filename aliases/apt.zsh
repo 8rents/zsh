@@ -11,14 +11,10 @@ alias ainfo="apt info"
 # search for package
 alias as="apt search"
 
-# upgrade packages
-alias au="apt update; apt upgrade -y"
-
-# update repositories
-alias aur="apt update"
-
 # full system upgrade
-alias afu="apt update; apt full-upgrade -y"
+alias aup="apt update; apt full-upgrade -y"
+alias afu="aup"
 
 # uninstall package & deps
-alias auni="apt purge -y"
+alias ap="apt purge -y"
+aui="ap"

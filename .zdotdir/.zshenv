@@ -26,7 +26,7 @@
 # ----—----------------------
 # files or shell scripts that are in directories included in $PATH can be called from any directory as if user is currently in that directory. Scripts do not need to be preceeded with ./ when being called.
 # note: the HOME environment variable is defined in editor config file in (dotfiles/termux/termux.properties)
-export PATH="$PATH:$HOME/bin"
+export PATH="$HOME/bin:$PATH"
 
 # Termux Files Directory (contains usr & home)
 export FILES="$TERMUX__ROOTFS_DIR"
