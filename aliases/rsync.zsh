@@ -1,139 +1,82 @@
-# rsync
-# =====
+# rsync aliases
+# =============
+# Using rsyncy (in bin) instead of rsync. rsync with a progress bar
+# Each type of merge has a mirror counterpart & each commamd has a test
 
-# Excludes, Blacklists & Whitelists
-# ---------------------------------
-# For any exludes first set the environment variable `RS_EXCLUDE`. Values are wrapped in double quotes and each value single quoted and comma separated.
+# log file
+RS_LOG=$DOTFILES/rsync/transfer.log
 
-# Blacklist - Exclude / file by name / by extension
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# The following excludes all .log files and files named TODO.md
-# RS_EXCLUDE="'TODO.md','*.log'"
+# merge basis
+# -----------
+# based on times and sizes.
+# Mirror is the same as merge except with delete enabled
 
-# Whitelist - Only Allow / file by name / by extension
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# The following first excludes all files. No files copied.
-# Then specifically allows only .log files and files named TODO.md
-# RS_EXCLUDE="'*'"
-# RS_INCLUDE="'TODO.md','*.log'"
+alias merge="\
+rsyncy\
+ --recursive\
+ --update\
+ --human-readable\
+ --info=ALL1\
+ --log-file=${RS_LOG}"
+alias merge_test="merge --list-only"
 
-
-
-# Command Lingo
-# --------------
-
-# rs, rsyncy
-# ~~~~~~~~~~
-# rs - rsync with all basic desired options and a progress bar (rsyncy)
-# ___________________
-
-# Backup Types
-# ~~~~~~~~~~~~
-# merge - copies but doesn't delete from "dest"
-# mirror - makes "dest" same as "source"
-# checksum - use checksum comparison instead of modification times and size
-#_____________________
-
-# File Meta Attributes
-# ~~~~~~~~~~~~~~~~~~~~
-# perms - keeps permissions
-# times - keeps create and modify times
-# meta - keeps both permissions and times
-# ___________________
-
-# testing
-# ~~~~~~~
-# test - Test functions. All functions that end in test execute the same function that doesn't end in -test, but does not affect any files. Only reports what the results would be.
+# mirror
+# ------
+# deletes files not on sender  [based on merge]
+alias mirror="merge --delete-after"
+alias mirror_test="mirror --list-only"
 
 
-RS_INCLUDE=""
-RS_EXCLUDE=""
-# RS_EXCLUDE="'TODO.md','README.md'"
-RS_LOG=$HOME/dev/logs/rsync.log
+# merge with meta info
+# --------------------
+# attempts to copy perms, owner, group, devices, specials
+alias merge_wmeta="\
+merge\
+ --perms\
+ --hard-links\
+ --links\
+ --devices\
+ --specials"
+alias merge_wmeta_test="merge_wmeta --list-only"
 
-# rs
-# -----------------
-# rsyncy - an rsync wrapper with a progress bar.
-# rs - uses rsyncy and enables all the logical rsync options enabled by default like recurse into directories
-# - file comparison: times
-# reporting: - progress bar, human readable, itemize changes
-# logging: ~/logs/rsync.log
+# mirror with file meta info
+alias mirror_wmeta="merge_wmeta --delete-after"
+alias mirror_wmeta_test="mirror_wmeta --list-only"
 
-alias rs="\
-rsyncy \
- --recursive \
- --mk-path \
- --compress \
- --update \
- --partial \
- --preallocate \
- --itemize-changes \
- --human-readable \
- --stats \
- --log-file=${RS_LOG} \
- --exclude={${RS_EXCLUDE}} \
- --include={${RS_INCLUDE}} \
-"
-
-# merge
-# -----
-# Copies, but doesn't delete from destinationzk
-alias rs_merge="rs"
-alias rs_merge_test="rs_merge -n"
-alias rs_merge_checksum="rs_merge --checksum"
-alias rs_merge_checksum_test="rs_merge_checksum -n"
-alias rs_merge_perms="rs_merge --perms"
-alias rs_merge_perms_test="rs_merge_perms -n"
-alias rs_merge_perms_checksum="rs_merge_perms --checksum"
-alias rs_merge_perms_checksum_test="rs_merge_perms_checksum -n"
-alias rs_merge_times="rs_merge --times"
-alias rs_merge_times_test="rs_merge_times -n"
-alias rs_merge_times_checksum="rs_merge_times --checksum"
-alias rs_merge_times_checksum_test="rs_merge_times_checksum -n"
-alias rs_merge_meta="rs_merge --times --perms"
-alias rs_merge_meta_test="rs_merge_meta -n"
-alias rs_merge_meta_checksum="rs_merge_meta --checksum"
-alias rs_merge_meta_checksum_test="rs_merge_meta_checksum -n"
-
-
-# rsync mirror/archive
+# Compare by Checksum
 # -------------------
-# files deleted from source will be deleted from dest
+# checksum is merge using hash instead of modification times
+alias merge_checksum="merge --checksum"
+alias merge_checksum_test="merge_checksum --list-only"
 
-alias rs_mirror="rs \
-  --delete-during \
-"
-alias rs_mirror_test="rs_mirror -n"
-alias rs_mirror_checksum="rs_mirror --checksum"
-alias rs_mirror_checksum_test="rs_mirror_checksum -n"
-alias rs_mirror_perms="rs_mirror --perms"
-alias rs_mirror_perms_test="rs_mirror_perms -n"
-alias rs_mirror_perms_checksum="rs_mirror_perms --checksum"
-alias rs_mirror_perms_checksum_test="rs_mirror_perms_checksum -n"
-alias rs_mirror_times="rs_mirror --times"
-alias rs_mirror_times_test="rs_mirror_times -n"
-alias rs_mirror_times_checksum="rs_mirror_times --checksum"
-alias rs_mirror_times_checksum_test="rs_mirror_times_checksum -n"
-alias rs_mirror_meta="rs_mirror --times --perms"
-alias rs_mirror_meta_test="rs_mirror_meta -n"
-alias rs_mirror_meta_checksum="rs_mirror_meta --checksum"
-alias rs_mirror_meta_checksum_test="rs_mirror_meta_checksum -n"
+# mirror checksum
+alias mirror_checksum="merge_checksum --delete-after"
+alias mirror_checksum_test="mirror_checksum --list-only"
 
 
-# helpful options
-# ~~~~~~~~~~~~~~~
-# --archive
-# --human-readable - human readable output
-# --update - skip files that are newer on the recieving side
-# --checksum - compare by checksum (instead of time/size)
-# --partial - allow partial transfers
-# --preallocate - pre-allocate space for transfers
-# --progress - show progress during transfer
+# Copy directories only
+# ---------------------
+# Only copy directories and their structure
+alias merge_only_dirs="merge\
+ --include=\"*/\"\
+ --exclude=\"*\""
+alias merge_only_dirs_test="merge_only_dirs --list-only"
 
-# unused options
-# --verbose - verbose reporting
-# --itemize-changes - print a list of changes when done
-# --info=ALL4 - display all stats on completion
-# --log-file=$HOME/logs/rsync.log - Produce log file in ~/logs/
-# --exclude={$RS_EXCLUDE} - Exclude the comma separated variable RS_EXCLUDE
+# Mirror directories only
+alias mirror_only_dirs="merge_only_dirs --delete-after"
+alias mirror_only_dirs_test="mirror_only_dirs --list-only"
 
+
+# Notable Options
+# ---------------
+# --update					# Skip newer files
+# --partial					# Allow partial transfers
+# --preallocate				# Preallocates space for new files
+# --recursive				# copy sub-directories
+# --times					# try to copy timestamps
+# --human-readable			# human readable file sizes
+# --info=ALL1				# transfer stats
+# --itemize-changes			# show each change
+# --log-file=${RS_LOG}"		# set log file
+# --dry-run					# simulate transfer but don't copy
+# --list-changes			# list changes, but don't copy

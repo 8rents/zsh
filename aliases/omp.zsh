@@ -7,14 +7,14 @@ alias ohmyposh="oh-my-posh"
 alias omp="oh-my-posh"
 
 # enable live reload
-alias omp-dev="omp enable reload"
-alias omp-rl="omp-dev"
+alias omp_dev="omp enable reload"
+alias omp_rl="omp-dev"
 
 # end live reload session
-alias omp-dev-end="omp disable reload"
-alias omp-rl-end="omp disable reload"
+alias omp_dev_end="omp disable reload"
+alias omp_rl_end="omp disable reload"
 
 # Font management
-alias omp-f="omp font"
-alias omp-fl="omp font list"
-alias omp-fi="omp font install"
+alias omp_f="omp font"
+alias omp_fl="omp font list"
+alias omp_fi="omp font install"

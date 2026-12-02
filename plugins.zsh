@@ -1,5 +1,3 @@
-#!/data/data/com.termux/files/usr/bin/bash
-
 # Plugins List
 # ------------
 # Comma Separared, Author/Plugin

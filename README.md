@@ -58,6 +58,7 @@ Be wary of adding too many plugins!
 
 ---
 
-## Credits & Links
+## Links
 
 - [What to put in your zsh startup files (Sourceforge.io)](https://zsh.sourceforge.io/Guide/zshguide02.html) - Comprehensive overview of zsh and it's start up files
+- [Configuring ZSH without Dependencies](https://thevaluable.dev/zsh-install-configure-mouseless/)

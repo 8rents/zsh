@@ -2,6 +2,31 @@
 # ==================
 # This here is the place to add new functions to zsh that are not ready to be, or do not require being added as an entire plugin or are too big to be an alias. This that special place in between.
 
+# List and Edit aliases
+# ====================
+
+# List aliases
+lalias(){
+  eza -1 $Z/aliases
+}
+# edit an alias
+ealias(){
+  d=$Z/aliases
+  if [[ -n $1 ]]; then
+    if [[ -f $d/$1.zsh ]]; then
+      $EDITOR $d/$1.zsh
+    else
+      echo "That's not an alias"
+      echo "Pick one from here"
+      eza -1 $d
+    fi
+  else
+    echo "edit which alias?"
+    echo "(you don't need to type .zsh)"
+    echo "----------------------------"
+    eza -1 $d
+  fi
+}
 
 
 # Encrypt file
@@ -68,7 +93,7 @@ tpl-todo() {
 # Open changelog entry template in read only
 # open projects changelog in 2nd buffer
 # or!
-# Have changelog header / footer file
+# Have chiiangelog header / footer file
 # prepend entry template onto changelog body
 # prepend header
 # append footer
@@ -84,8 +109,8 @@ tpl-project() {
   cp -rv ~/templates/md/project ${1:-.}
 }
 
-pop-readmes(){
-  for d in **/*(/); do
+readme-populate-all-directories-south-of-here(){
+  for d in ./**/*(/); do
     cp -n $HOME/templates/md/README.md "$d";
   done
 }
@@ -99,12 +124,12 @@ take() {
 }
 
 
-# new
+# mk
 # ===
 # touch & mkdir had a baby
 # make dir if: ends with / or has no file extension
 # make file if: doesnt end with / or has extension
-new() {
+mk() {
 
 }
 
@@ -120,9 +145,12 @@ del() {
 # ====================
 # tools for working with the garbage can of the 21st century
 # trash contains yaml file with original paths of all files
+# config & yaml in dotfiles/trash
+# trash can in xdg_data_home/trash
+
 # -d, --delete <files>
 # -e, --empty - empty trash - deletes all contents of ~/trash/*
-# -l, --list - list contents
+# -l, --list - list contents of trash
 # -r, --restore <file(s)> - restore selected files
 # -t, --tree - list all contents in tree format
 trash() {
@@ -136,9 +164,28 @@ trash() {
 
 # Custom gh clone commands to avoid typing the full url every clone
 function ghcl() {
-  git clone https://github.com/
+  if [[ -n $1 ]];then
+  g cl https://github.com/$1
+  fi
 }
 # 8rents personal repos
 function ghcl8() {
-  git clone https://github.com/8rents/
+  if [[ -n $1 ]];then
+  git clone https://github.com/8rents/$1
+  fi
 }
+
+# List Opus Albums
+# ----------------
+# in sdcard/music/library/opusl
+
+
+function albumlist() {
+  D=$(basename $(dirname $PWD))
+  n="$1:-$D.md"
+  f="~/backup/${n}"
+  echo -e "# $(basename $(dirname $PWD))\n\n## List of Albums\n\nArtist | Album\n--:|:--" >> $f
+  find "$MUSIC/Library/Opus" -mindepth 2 -maxdepth 2 -type d | sed 's|^\./||' | sed 's;/; | ;g' >> $f
+  echo "\n---\n\n__Created:__ $(date)" >> $f
+}
+
