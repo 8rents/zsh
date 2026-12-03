@@ -96,7 +96,7 @@ unalias run-help 2>/dev/null
 # Map the standard 'help' command to 'run-help'
 alias help="run-help"
 
-alias colortest="clear && trs && neofetch && lllt2 && llltime"
+alias colortest="clear && trs && neofetch && lllt -L 1 && llltime"
 
 # Nano .save files created by nano
 # list them
