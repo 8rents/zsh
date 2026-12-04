@@ -16,9 +16,9 @@ rsyncy\
  --recursive\
  --update\
  --human-readable\
- --info=ALL1\
+ --info=STATS1\
  --log-file=${RS_LOG}"
-alias merge_test="merge --list-only"
+alias merge_test="merge -n"
 
 # mirror
 # ------
