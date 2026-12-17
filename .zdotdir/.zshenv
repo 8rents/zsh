@@ -46,7 +46,8 @@ export FILES="$TERMUX__ROOTFS_DIR"
 # commenting this or leaving it blank or settings it to a directory that doesnt exist all results in XDG_CONFIG_HOME being set to it's.:21 default value:  ~/.config.
 
 # Set this for a custom config (dotfiles) directory
-export CONFIG="$HOME/dotfiles"
+export CONFIG="$HOME/.config"
+export SYSTEM="$HOME/.system"
 
 
 # XDG Folders (X Desktop Group Folders)
@@ -134,7 +135,7 @@ fi
 # where as zshrc is only for intwractive terminal instances
 
 # Z is the patuh to this repo
-export Z="$XDG_CONFIG_HOME/shells/zsh"
+export Z="$XDG_CONFIG_HOME/zsh"
 
 # zsh dot dir
 # -----------
