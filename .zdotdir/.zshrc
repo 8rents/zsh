@@ -217,16 +217,13 @@ autoload -Uz run-help
 
 # Aliases
 # -------
-# Load all zsh files in z/aliases
-for file in $(find "$Z/aliases" -maxdepth 1 -type f -name "*.zsh"); do
-    source "$file"
-done
-
+# Load the aliases file
+source $Z/aliases.zsh
 
 # Functions
 # ---------
 # functions that are too small to be plugins, but too complex to be aliases or plugins in development
-source "$Z/functions.zsh"
+source $Z/functions.zsh
 
 
 # Plugins
@@ -249,7 +246,7 @@ fi
 # oh my posh
 # --—-------
 # prompt engine
-THEMES=$DOTFILES/ohmyposh/themes
+THEMES=$DOTFILES/oh-my-posh/themes
 eval "$(oh-my-posh init zsh --config $THEMES/custom/8rents.omp.json)"
 # eval "$(oh-my-posh init zsh)"
 
