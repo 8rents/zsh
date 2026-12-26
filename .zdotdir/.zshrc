@@ -210,9 +210,27 @@ autoload -Uz run-help
 
 
 
-# Extensions
-# ==========
+# Plugins (Antigen)
+# =================
 # Aliases, plugins & functions that extend zsh's capabilities
+
+# load antigen
+source $Z/plugins/zsh-users/antigen/antigen.zsh
+
+# uae the oh my zsh library of plugins
+antigen use oh-my-zsh
+
+# load command notnfound from oj my zsh
+antigen bundle command-not-found
+
+# load all the zsh-users repos
+antigen bundle zsh-users/zsh-syntax-highlighting
+antigen bundle zsh-users/zsh-autosuggestions
+antigen bundle zsh-users/zsh-history-substring-search
+antigen bundle zsh-users/zsh-completions
+
+# Tell Antigen that you're done.
+antigen apply
 
 
 # Aliases
